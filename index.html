@@ -76,6 +76,13 @@
             100% { transform: translateY(-110vh) translateX(-10px) scale(1.1); opacity: 0; }
         }
 
+        /* Capa global de linternas: sube por toda la pantalla mientras se hace scroll */
+        #lantern-layer {
+            position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+            opacity: 0; transition: opacity 2s ease 1s;
+        }
+        body.content-active #lantern-layer { opacity: 1; }
+
         /* --- SOBRE --- */
         #envelope-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -280,7 +287,14 @@
         .itinerary-list { display: flex; flex-direction: column; width: 100%; max-width: 420px; margin: 30px auto; position: relative; z-index: 4; }
         .itinerary-item { display: flex; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(217, 169, 63, 0.35); }
         .itinerary-item:last-child { border-bottom: none; }
-        .itinerary-time { font-family: 'Cinzel', serif; font-weight: 600; color: #F3C55C; font-size: 15px; min-width: 100px; text-align: left; }
+        .itinerary-icon {
+            flex: 0 0 42px; width: 42px; height: 42px; margin-right: 14px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #F3C55C; border: 1px solid rgba(243, 197, 92, 0.6);
+            background: rgba(24, 12, 48, 0.45); box-shadow: 0 0 14px rgba(243, 197, 92, 0.25);
+        }
+        .itinerary-icon svg { width: 22px; height: 22px; }
+        .itinerary-time { font-family: 'Cinzel', serif; font-weight: 600; color: #F3C55C; font-size: 15px; min-width: 86px; text-align: left; }
         .itinerary-desc {
             font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text-dark);
             text-align: left; font-weight: 500; padding-left: 15px; border-left: 1px solid rgba(255,255,255,0.3);
@@ -334,7 +348,9 @@
             .cd-box { width: 64px; }
             .cd-num { font-size: 26px; }
             .countdown { gap: 8px; }
-            .itinerary-time { min-width: 88px; font-size: 13px; }
+            .itinerary-icon { flex-basis: 36px; width: 36px; height: 36px; margin-right: 10px; }
+            .itinerary-icon svg { width: 19px; height: 19px; }
+            .itinerary-time { min-width: 72px; font-size: 12px; }
             .itinerary-desc { font-size: 20px; padding-left: 10px; }
             .color-palette { gap: 16px; }
         }
@@ -343,6 +359,8 @@
 <body>
 
     <div id="page-bg" aria-hidden="true"></div>
+
+    <div id="lantern-layer" aria-hidden="true"></div>
 
     <audio id="bg-music" src="assets/song.mp3" loop></audio>
 
@@ -396,12 +414,6 @@
         <!-- HERO con marca de agua XV -->
         <section class="section-block hero">
             <div class="watermark-xv" aria-hidden="true">XV</div>
-
-            <div class="lantern" style="left: 6%; animation-duration: 15s; animation-delay: 0s;"></div>
-            <div class="lantern" style="left: 24%; animation-duration: 19s; animation-delay: 5s;"></div>
-            <div class="lantern" style="left: 48%; animation-duration: 17s; animation-delay: 9s;"></div>
-            <div class="lantern" style="left: 70%; animation-duration: 16s; animation-delay: 2s;"></div>
-            <div class="lantern" style="left: 90%; animation-duration: 20s; animation-delay: 7s;"></div>
 
             <div class="anim-element anim-fade-up delay-1" style="position: relative; z-index: 4;">
                 <div class="tag-line">Mis XV Años</div>
@@ -467,14 +479,17 @@
 
             <div class="anim-element anim-fade-up delay-3 itinerary-list">
                 <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
                     <div class="itinerary-time">3:30 p.m.</div>
                     <div class="itinerary-desc">Cita para la misa</div>
                 </div>
                 <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5"/><path d="M5 22V12l7-4 7 4v10z"/><path d="M10 22v-5h4v5"/></svg></div>
                     <div class="itinerary-time">4:00 p.m.</div>
                     <div class="itinerary-desc">Misa</div>
                 </div>
                 <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8 21h8"/></svg></div>
                     <div class="itinerary-time">5:00 p.m.</div>
                     <div class="itinerary-desc">Recepción<small>Llegada de 5:00 a 5:30 p.m.</small></div>
                 </div>
@@ -493,14 +508,9 @@
             <div class="anim-element anim-fade-up delay-3 tag-line" style="font-size: 14px; margin: 10px 0; color: var(--text-muted);">4:00 p.m. · Cita 3:30 p.m.</div>
 
             <div class="anim-element anim-zoom delay-4 map-box">
-                <!--
-                    PEGAR AQUÍ el src del mapa de la ceremonia:
-                    Google Maps → buscar el lugar → Compartir → "Insertar un mapa" → copiar el valor de src="..."
-                    (el enlace corto maps.app.goo.gl no se puede incrustar directamente)
-                -->
-                <iframe src="REEMPLAZAR_CON_EMBED_DE_LA_CEREMONIA" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.581020203673!2d-98.8608413245213!3d19.2570833462625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce18caa0a00b1d%3A0x4843cbd58db47f7c!2sParroquia%20San%20Gregorio%20Magno%20de%20Cuautzingo!5e0!3m2!1ses-419!2smx!4v1797802097289!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
-            <a href="https://maps.app.goo.gl/yNx4vmeptaZqwDj88?g_st=iw" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
+            <a href="https://maps.app.goo.gl/S5JR67ceddAEcSyv5" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
 
             <div style="height: 70px;"></div>
 
@@ -509,16 +519,13 @@
             <div class="anim-element anim-fade-up delay-3 tag-line" style="font-size: 14px; margin: 10px 0; color: var(--text-muted);">Llegada de 5:00 a 5:30 p.m.</div>
 
             <div class="anim-element anim-zoom delay-4 map-box">
-                <iframe src="https://www.google.com/maps?q=19.249777,-98.849525&z=16&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3766.7487896529406!2d-98.85209992479048!3d19.249776981991303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDE0JzU5LjIiTiA5OMKwNTAnNTguMyJX!5e0!3m2!1ses-419!2smx!4v1797802165624!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
-            <a href="https://maps.google.com/?q=19.249777,-98.849525" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
+            <a href="https://maps.app.goo.gl/3amrFHiDMmQoXJd26" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Ver Ubicación</a>
         </section>
 
         <!-- Dress Code -->
         <section class="section-block bg-night">
-            <div class="lantern" style="left: 12%; animation-duration: 17s; animation-delay: 0s;"></div>
-            <div class="lantern" style="left: 55%; animation-duration: 20s; animation-delay: 6s;"></div>
-            <div class="lantern" style="left: 85%; animation-duration: 16s; animation-delay: 3s;"></div>
 
             <div class="anim-element anim-fade-up delay-1 info-title">Código de Vestimenta</div>
             <div class="anim-element anim-fade-up delay-2 info-data" style="font-family: 'Cinzel', serif; font-size: 34px; margin: 15px 0; letter-spacing: 6px; color: #fff;">
@@ -683,6 +690,23 @@
                 });
             }, 1000);
         }
+
+        // --- LINTERNAS GLOBALES (capa fija sobre toda la invitación) ---
+        (function () {
+            const layer = document.getElementById('lantern-layer');
+            const total = 16;
+            for (let i = 0; i < total; i++) {
+                const l = document.createElement('div');
+                l.className = 'lantern';
+                const w = 18 + Math.random() * 18;
+                l.style.width = w + 'px';
+                l.style.height = (w * 1.38) + 'px';
+                l.style.left = (3 + (i / total) * 94 + (Math.random() * 4 - 2)) + '%';
+                l.style.animationDuration = (14 + Math.random() * 10) + 's';
+                l.style.animationDelay = (-Math.random() * 24) + 's';   // ya vienen en vuelo desde el inicio
+                layer.appendChild(l);
+            }
+        })();
 
         // --- ANIMACIONES ON-SCROLL ---
         document.addEventListener("DOMContentLoaded", () => {
