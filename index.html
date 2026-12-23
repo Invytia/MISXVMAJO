@@ -294,7 +294,7 @@
             background: rgba(24, 12, 48, 0.45); box-shadow: 0 0 14px rgba(243, 197, 92, 0.25);
         }
         .itinerary-icon svg { width: 22px; height: 22px; }
-        .itinerary-time { font-family: 'Cinzel', serif; font-weight: 600; color: #F3C55C; font-size: 15px; min-width: 86px; text-align: left; }
+        .itinerary-time { font-family: 'Cinzel', serif; font-weight: 600; color: #F3C55C; font-size: 15px; min-width: 104px; text-align: left; white-space: nowrap; }
         .itinerary-desc {
             font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text-dark);
             text-align: left; font-weight: 500; padding-left: 15px; border-left: 1px solid rgba(255,255,255,0.3);
@@ -350,7 +350,7 @@
             .countdown { gap: 8px; }
             .itinerary-icon { flex-basis: 36px; width: 36px; height: 36px; margin-right: 10px; }
             .itinerary-icon svg { width: 19px; height: 19px; }
-            .itinerary-time { min-width: 72px; font-size: 12px; }
+            .itinerary-time { min-width: 84px; font-size: 12px; }
             .itinerary-desc { font-size: 20px; padding-left: 10px; }
             .color-palette { gap: 16px; }
         }
@@ -468,8 +468,8 @@
                 </div>
             </div>
 
-            <!-- Evento: 4:00 p.m. (22:00 UTC) a 11:00 p.m. (05:00 UTC del día siguiente), hora de México -->
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Majo&dates=20270130T220000Z/20270131T050000Z&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
+            <!-- Evento: 4:00 p.m. (22:00 UTC) a 1:00 a.m. (07:00 UTC del día siguiente), hora de México -->
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Majo&dates=20270130T220000Z/20270131T070000Z&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
         </section>
 
         <!-- Itinerario -->
@@ -491,7 +491,22 @@
                 <div class="itinerary-item">
                     <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8 21h8"/></svg></div>
                     <div class="itinerary-time">5:00 p.m.</div>
-                    <div class="itinerary-desc">Recepción<small>Llegada de 5:00 a 5:30 p.m.</small></div>
+                    <div class="itinerary-desc">Recepción<small>De 5:00 a 5:30 p.m.</small></div>
+                </div>
+                <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M19 22V2c-3 1.5-4 5-4 9v3h4"/></svg></div>
+                    <div class="itinerary-time">6:00 p.m.</div>
+                    <div class="itinerary-desc">Comida<small>De 6:00 a 7:00 p.m.</small></div>
+                </div>
+                <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+                    <div class="itinerary-time">10:00 p.m.</div>
+                    <div class="itinerary-desc">Vals</div>
+                </div>
+                <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/><path d="M18 3v4M16 5h4"/></svg></div>
+                    <div class="itinerary-time">11:45 p.m.</div>
+                    <div class="itinerary-desc">Tornafiesta</div>
                 </div>
                 <div class="itinerary-item" style="border-bottom: none; margin-top: 10px;">
                     <div class="itinerary-desc" style="color: #F3C55C; font-weight: 600; border-left: none; padding-left: 0; text-align: center; width: 100%;">
