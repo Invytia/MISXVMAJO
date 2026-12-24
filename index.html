@@ -610,7 +610,7 @@
 
         <!-- RSVP y Pases -->
         <section class="section-block bg-lila">
-            <!-- Boleto VIP (solo visible con un ?id= válido) -->
+            <!-- Boleto VIP (solo visible con un ?id= o ?p= válido) -->
             <div id="pases-section" style="display: none; width: 100%;">
                 <div class="anim-element anim-fade-up delay-1 info-title">Acceso al Evento</div>
                 <div class="anim-element anim-zoom delay-2 ticket-card">
@@ -834,12 +834,19 @@
         const parametroId = urlParams.get('id');
         const invitado = Object.prototype.hasOwnProperty.call(dbInvitados, parametroId) ? dbInvitados[parametroId] : null;
 
-        if (invitado) {
-            pasesAsignados = invitado.pases;
-            nombreInvitado = invitado.nombre;
-            const inputName = document.getElementById("rsvp-name");
-            inputName.value = nombreInvitado;
-            inputName.readOnly = true;
+        // Pases numerados sin nombre (?p=n, de 1 a 99). Si el enlace trae ?id=, se ignora ?p=
+        const paramP = urlParams.get('p');
+        const pasesNumerados = !urlParams.has('id') && /^[1-9][0-9]?$/.test(paramP) ? Number(paramP) : 0;
+        const enlaceValido = Boolean(invitado) || pasesNumerados > 0;
+
+        if (enlaceValido) {
+            pasesAsignados = invitado ? invitado.pases : pasesNumerados;
+            if (invitado) {
+                nombreInvitado = invitado.nombre;
+                const inputName = document.getElementById("rsvp-name");
+                inputName.value = nombreInvitado;
+                inputName.readOnly = true;
+            }
             document.getElementById('pases-section').style.display = 'block';
             document.getElementById('ticket-name').innerText = nombreInvitado;
             document.getElementById('ticket-count').innerText = pasesAsignados;
@@ -868,12 +875,13 @@
 
         // --- RSVP A WHATSAPP ---
         function sendRSVP() {
-            if (!invitado) return;
+            if (!enlaceValido) return;
+            const nombre = document.getElementById("rsvp-name").value.trim();
             const status = rsvpStatus.value;
             const guests = Number(rsvpGuests.value);
 
-            if (status === "") {
-                alert("Por favor, selecciona una opción de asistencia.");
+            if (nombre === "" || status === "") {
+                alert("Por favor, escribe tu nombre y selecciona una opción de asistencia.");
                 return;
             }
             if (status === "yes" && !(guests >= 1 && guests <= pasesAsignados)) {
@@ -881,9 +889,10 @@
                 return;
             }
 
+            const firma = invitado ? `Invitación: ${nombre} (ID ${parametroId})` : `Nombre: ${nombre}`;
             const texto = status === "yes"
-                ? `¡Hola! Confirmo con gusto la asistencia a los XV años de Majo.\n\nInvitación: ${nombreInvitado} (ID ${parametroId})\nAsistirán: ${guests} de ${pasesAsignados} pase(s).`
-                : `¡Hola! Lamentablemente no será posible asistir a los XV años de Majo. Agradecemos mucho la invitación.\n\nInvitación: ${nombreInvitado} (ID ${parametroId})`;
+                ? `¡Hola! Confirmo con gusto la asistencia a los XV años de Majo.\n\n${firma}\nAsistirán: ${guests} de ${pasesAsignados} pase(s).`
+                : `¡Hola! Lamentablemente no será posible asistir a los XV años de Majo. Agradecemos mucho la invitación.\n\n${firma}`;
             window.open(`https://wa.me/${currentPhoneNumber}?text=${encodeURIComponent(texto)}`, '_blank');
         }
 
