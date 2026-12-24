@@ -494,6 +494,11 @@
                     <div class="itinerary-desc">Recepción<small>De 5:00 a 5:30 p.m.</small></div>
                 </div>
                 <div class="itinerary-item">
+                    <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                    <div class="itinerary-time">5:00 p.m.</div>
+                    <div class="itinerary-desc">Toma de foto y entrega de regalos<small>De 5:00 a 6:00 p.m.</small></div>
+                </div>
+                <div class="itinerary-item">
                     <div class="itinerary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M19 22V2c-3 1.5-4 5-4 9v3h4"/></svg></div>
                     <div class="itinerary-time">6:00 p.m.</div>
                     <div class="itinerary-desc">Comida<small>De 6:00 a 7:00 p.m.</small></div>
@@ -605,7 +610,7 @@
 
         <!-- RSVP y Pases -->
         <section class="section-block bg-lila">
-            <!-- Boleto VIP (solo visible con ?id= o ?p=) -->
+            <!-- Boleto VIP (solo visible con un ?id= válido) -->
             <div id="pases-section" style="display: none; width: 100%;">
                 <div class="anim-element anim-fade-up delay-1 info-title">Acceso al Evento</div>
                 <div class="anim-element anim-zoom delay-2 ticket-card">
@@ -616,7 +621,7 @@
                         Invitado Especial
                     </div>
 
-                    <div class="body-serif" style="font-size: 18px; margin-bottom: 10px; color: #E9DDF7;">Pases Asignados</div>
+                    <div class="body-serif" style="font-size: 18px; margin-bottom: 10px; color: #E9DDF7;" id="ticket-label">Pases Asignados</div>
                     <div id="ticket-count" style="font-family: 'Cinzel', serif; font-size: 65px; font-weight: 600; color: var(--gold-premium); line-height: 1; position: relative; z-index: 4;">
                         0
                     </div>
@@ -628,27 +633,27 @@
 
             <div class="anim-element anim-fade-up delay-1 info-title" style="margin-top: 40px;">RSVP</div>
             <div class="anim-element anim-fade-up delay-2 info-data" style="font-size: 36px;">Confirmar Asistencia</div>
-            <p class="anim-element anim-fade-up delay-3 body-serif" style="margin: 15px auto 30px auto; font-size: 20px;">
+            <p id="rsvp-intro" class="anim-element anim-fade-up delay-3 body-serif" style="margin: 15px auto 30px auto; font-size: 20px;">
                 Agradeceremos tu confirmación lo antes posible.
             </p>
 
-            <div class="anim-element anim-fade-up delay-4 form-group">
+            <div class="anim-element anim-fade-up delay-4 form-group rsvp-field">
                 <input type="text" id="rsvp-name" class="input-line" placeholder="Tu nombre y apellido">
             </div>
-            <div class="anim-element anim-fade-up delay-4 form-group">
+            <div class="anim-element anim-fade-up delay-4 form-group rsvp-field">
                 <select id="rsvp-status" class="input-line">
                     <option value="" disabled selected>¿Nos acompañarás?</option>
                     <option value="yes">Con gusto asistiré</option>
                     <option value="no">No me será posible asistir</option>
                 </select>
             </div>
-            <div class="anim-element anim-fade-up delay-4 form-group">
+            <div class="anim-element anim-fade-up delay-4 form-group rsvp-field">
                 <select id="rsvp-guests" class="input-line" style="display: none;">
                     <option value="" disabled selected>¿Cuántas personas asisten?</option>
                 </select>
             </div>
 
-            <button onclick="sendRSVP()" class="anim-element anim-fade-up delay-4 btn-solid">Confirmar por WhatsApp</button>
+            <button onclick="sendRSVP()" class="rsvp-field anim-element anim-fade-up delay-4 btn-solid">Confirmar por WhatsApp</button>
 
             <!-- Muro de Deseos -->
             <div class="anim-element anim-fade-up delay-1 info-title" style="margin-top: 60px;">Mensajes</div>
@@ -761,33 +766,88 @@
 
         const currentPhoneNumber = "525562208470";
 
-        // Base de invitados (llenar con: "1": { nombre: "Nombre", pases: 2 }, ...)
+        // Base de invitados Invytia: cada enlace usa ?id=n
         const dbInvitados = {
+            "1": { nombre: "Veroinica Valdez Cárdenas", pases: 1 },
+            "2": { nombre: "Fernando Orozco De Jesus", pases: 1 },
+            "3": { nombre: "Guadalupe Orozco y Familia", pases: 2 },
+            "4": { nombre: "Hugo Lugo y Familia", pases: 4 },
+            "5": { nombre: "Leonardo Orozco y Familia", pases: 2 },
+            "6": { nombre: "Maria Elena Cárdenas", pases: 2 },
+            "7": { nombre: "Isabel Hernández", pases: 1 },
+            "8": { nombre: "Adrián Rocky Hernández", pases: 1 },
+            "9": { nombre: "Alberto Lucas y Familia", pases: 3 },
+            "10": { nombre: "Diego Valdez y Familia", pases: 5 },
+            "11": { nombre: "Isabel Orozco", pases: 1 },
+            "12": { nombre: "Norberto Montes y Familia", pases: 3 },
+            "13": { nombre: "Moises Rodríguez y Familia", pases: 2 },
+            "14": { nombre: "Vanessa Varas de Valdez y Familia", pases: 4 },
+            "15": { nombre: "Jorge Ortega y Familia", pases: 3 },
+            "16": { nombre: "Maria de Lourdes Pérez", pases: 2 },
+            "17": { nombre: "Rogelio Aguilar y Familia", pases: 6 },
+            "18": { nombre: "Roberto Cedillo y Familia", pases: 4 },
+            "19": { nombre: "Mario Cárdenas y Familia", pases: 1 },
+            "20": { nombre: "Mario Valdez y Familia", pases: 3 },
+            "21": { nombre: "Neftali Orozco y Familia", pases: 3 },
+            "22": { nombre: "Amalia Granados y Familia", pases: 5 },
+            "23": { nombre: "Susana Granados", pases: 1 },
+            "24": { nombre: "Ricardo Paredes y Familia", pases: 4 },
+            "25": { nombre: "Edgar Granados y Familia", pases: 2 },
+            "26": { nombre: "Francisco Granados y Familia", pases: 4 },
+            "27": { nombre: "Rodrigo Granados y Familia", pases: 3 },
+            "28": { nombre: "Nicolás Hernández y Familia", pases: 3 },
+            "29": { nombre: "Marco Antonio Ramírez y Familia", pases: 2 },
+            "30": { nombre: "Miguel Ángel Herrera y Familia", pases: 3 },
+            "31": { nombre: "Jorge Trejo Vázquez y Familia", pases: 7 },
+            "32": { nombre: "Victor Aguilar y Familia", pases: 7 },
+            "33": { nombre: "Gabriela de León y Familia", pases: 3 },
+            "34": { nombre: "Julio Sánchez y Familia", pases: 4 },
+            "35": { nombre: "Jesús Morales y Familia", pases: 5 },
+            "36": { nombre: "Luis Pablo Chavarria y Familia", pases: 4 },
+            "37": { nombre: "Osbaldo Ambriz y Familia", pases: 3 },
+            "38": { nombre: "Michell De Los Santos", pases: 2 },
+            "39": { nombre: "Dora De Los Santos y Familia", pases: 3 },
+            "40": { nombre: "Monserrat De los Santos", pases: 1 },
+            "41": { nombre: "Itzayana De Los Santos y Familia", pases: 2 },
+            "42": { nombre: "Pavel De Los Santos y Familia", pases: 2 },
+            "43": { nombre: "Jazmin Madrigal y Familia", pases: 11 },
+            "44": { nombre: "Esmeralda Luna y Familia", pases: 4 },
+            "45": { nombre: "Sofia Trinidad y Familia", pases: 4 },
+            "46": { nombre: "Ignacio Mendoza y Familia", pases: 5 },
+            "47": { nombre: "Shmuel Hernández", pases: 2 },
+            "48": { nombre: "Ethan López", pases: 2 },
+            "49": { nombre: "Dominick Pichardo y Familia", pases: 4 },
+            "50": { nombre: "Sachiel Reyes y Familia", pases: 4 },
+            "51": { nombre: "Ulises Jiménez y Familia", pases: 2 },
+            "52": { nombre: "Abraham Chávez", pases: 1 },
+            "53": { nombre: "Karla Parra", pases: 1 },
+            "54": { nombre: "Adrián Ruiz y Familia", pases: 4 },
+            "55": { nombre: "Hilda Casasola y Familia", pases: 5 },
+            "56": { nombre: "Roberto Varas De Valdez y Familia", pases: 4 },
+            "57": { nombre: "Rafael Razo y Familia", pases: 5 },
+            "58": { nombre: "Grisel Arellano y Familia", pases: 4 },
+            "59": { nombre: "Armando Valdez", pases: 2 },
+            "60": { nombre: "Gonzálo y Familia", pases: 4 },
+            "61": { nombre: "Estela León", pases: 1 }
         };
 
-        let parametroId = urlParams.get('id');
-        let parametroPases = urlParams.get('p') || urlParams.get('pases');
+        const parametroId = urlParams.get('id');
+        const invitado = Object.prototype.hasOwnProperty.call(dbInvitados, parametroId) ? dbInvitados[parametroId] : null;
 
-        if (parametroId && dbInvitados[parametroId]) {
-            pasesAsignados = dbInvitados[parametroId].pases;
-            nombreInvitado = dbInvitados[parametroId].nombre;
+        if (invitado) {
+            pasesAsignados = invitado.pases;
+            nombreInvitado = invitado.nombre;
             const inputName = document.getElementById("rsvp-name");
             inputName.value = nombreInvitado;
-            inputName.disabled = true;
-        } else if (parametroPases && !isNaN(parametroPases)) {
-            pasesAsignados = parseInt(parametroPases);
+            inputName.readOnly = true;
+            document.getElementById('pases-section').style.display = 'block';
+            document.getElementById('ticket-name').innerText = nombreInvitado;
+            document.getElementById('ticket-count').innerText = pasesAsignados;
+            document.getElementById('ticket-label').innerText = pasesAsignados === 1 ? 'Pase Asignado' : 'Pases Asignados';
         } else {
-            pasesAsignados = 10; // Fallback
-        }
-
-        if (pasesAsignados > 0 && ((parametroId && dbInvitados[parametroId]) || parametroPases)) {
-            const pasesSection = document.getElementById('pases-section');
-            if (pasesSection) {
-                pasesSection.style.display = 'block';
-                document.getElementById('ticket-count').innerText = pasesAsignados;
-                const nameEl = document.getElementById('ticket-name');
-                if (nameEl && parametroId && dbInvitados[parametroId]) nameEl.innerText = nombreInvitado;
-            }
+            // Sin un enlace válido no se puede confirmar
+            document.querySelectorAll('.rsvp-field').forEach(el => el.style.display = 'none');
+            document.getElementById('rsvp-intro').innerText = 'Para confirmar tu asistencia, abre el enlace personalizado que recibiste con tu invitación.';
         }
 
         const rsvpStatus = document.getElementById("rsvp-status");
@@ -808,26 +868,23 @@
 
         // --- RSVP A WHATSAPP ---
         function sendRSVP() {
-            const name = document.getElementById("rsvp-name").value.trim();
-            const status = document.getElementById("rsvp-status").value;
-            const guests = document.getElementById("rsvp-guests").value;
+            if (!invitado) return;
+            const status = rsvpStatus.value;
+            const guests = Number(rsvpGuests.value);
 
-            if (name === "" || status === "") {
-                alert("Por favor, escribe tu nombre y selecciona una opción de asistencia.");
+            if (status === "") {
+                alert("Por favor, selecciona una opción de asistencia.");
                 return;
             }
-            if (status === "yes" && guests === "") {
+            if (status === "yes" && !(guests >= 1 && guests <= pasesAsignados)) {
                 alert("Por favor, indica cuántas personas asistirán.");
                 return;
             }
 
-            let message = "";
-            if (status === "yes") {
-                message = encodeURIComponent(`¡Hola! Soy ${name}. Sí, confirmo con gusto mi asistencia a los XV años de Majo. Seremos ${guests} persona(s) en total.`);
-            } else {
-                message = encodeURIComponent(`¡Hola! Soy ${name}. Lamentablemente no me será posible asistir a los XV años de Majo. Agradezco mucho la invitación.`);
-            }
-            window.open(`https://wa.me/${currentPhoneNumber}?text=${message}`, '_blank');
+            const texto = status === "yes"
+                ? `¡Hola! Confirmo con gusto la asistencia a los XV años de Majo.\n\nInvitación: ${nombreInvitado} (ID ${parametroId})\nAsistirán: ${guests} de ${pasesAsignados} pase(s).`
+                : `¡Hola! Lamentablemente no será posible asistir a los XV años de Majo. Agradecemos mucho la invitación.\n\nInvitación: ${nombreInvitado} (ID ${parametroId})`;
+            window.open(`https://wa.me/${currentPhoneNumber}?text=${encodeURIComponent(texto)}`, '_blank');
         }
 
         // --- MURO DE DESEOS A WHATSAPP ---
